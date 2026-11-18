@@ -88,7 +88,7 @@ The preprocessing pipeline includes:
 - Applies mild enhancement (contrast, sharpening) and background cleanup
 - Stratified train/val/test split (70% / 15% / 15%); categories with fewer than 3 samples are fully assigned to the training set
 - Offline augmentation for low-frequency training categories (<15 samples) up to 15 samples via mild geometric transformations
-- No augmentation applied to validation and test sets
+
 
 Output directory: data/obwx_processed/ (contains train/, val/, test/ and class_mapping.json)
 
