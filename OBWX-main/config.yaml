@@ -1,0 +1,150 @@
+dataset:
+  name: "OBWX"
+  version: "v1.0"
+
+data:
+  raw_root: "./data/obwx_raw"
+  processed_root: "./data/obwx_processed"
+
+output:
+  model_save_path: "./output/models"
+  results_path: "./output/results"
+  logs_path: "./output/logs"
+
+training:
+  batch_size: 256
+  epochs: 80
+  num_workers: 24
+  pin_memory: true
+
+optimizer:
+  type: "AdamW"
+  lr: 0.0001
+  weight_decay: 0.00001
+  lr_scale_backbone: 0.1
+  lr_scale_head: 1.0
+  lr_scale_transformer: 0.5
+  lr_scale_cnn: 0.1
+
+augmentation:
+  train:
+    image_size: 224
+    horizontal_flip_prob: 0.0
+    rotation_limit: 5
+    rotation_prob: 0.3
+    brightness_limit: 0.1
+    contrast_limit: 0.1
+    brightness_prob: 0.3
+  val:
+    image_size: 224
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  min_images_per_class: 15
+  max_images_per_class: 20
+
+default_model_config:
+  freeze_strategy: "frozen"
+  hidden_dims: [512]
+  dropout_rates: [0.2]
+  activation: "relu"
+  attention_dropout: 0.0
+
+models:
+  ResNet18:
+    freeze_strategy: "full"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "relu"
+
+  EfficientNet-B3:
+    freeze_strategy: "full"
+    hidden_dims: [1024, 512]
+    dropout_rates: [0.3, 0.2]
+    activation: "silu"
+
+  DenseNet121:
+    freeze_strategy: "frozen"
+    hidden_dims: [1024, 512]
+    dropout_rates: [0.4, 0.2]
+    activation: "relu"
+    attention_dropout: 0.0
+
+  ViT-B/16:
+    freeze_strategy: "frozen"
+    hidden_dims: [1024, 512]
+    dropout_rates: [0.3, 0.2]
+    activation: "gelu"
+
+  Swin Transformer:
+    freeze_strategy: "frozen"
+    hidden_dims: [1024, 512]
+    dropout_rates: [0.3, 0.2]
+    activation: "gelu"
+
+  ConvNeXt-Tiny:
+    freeze_strategy: "frozen"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "gelu"
+
+  EfficientNetV2-S:
+    freeze_strategy: "frozen"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "gelu"
+
+  MaxViT-T:
+    freeze_strategy: "frozen"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "gelu"
+
+  RegNetY-4GF:
+    freeze_strategy: "frozen"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "gelu"
+
+  MobileNetV3-Large:
+    freeze_strategy: "full"
+    hidden_dims: [256]
+    dropout_rates: [0.3]
+    activation: "relu"
+
+  ShuffleNetV2:
+    freeze_strategy: "full"
+    hidden_dims: [256]
+    dropout_rates: [0.3]
+    activation: "relu"
+
+  Hybrid-CNN-Transformer:
+    cnn_backbone: "resnet18"
+    transformer_dim: 512
+    num_heads: 8
+    num_layers: 2
+    dropout: 0.1
+    freeze_strategy: "frozen"
+    use_cls_token: true
+    pool_type: "cls"
+    hidden_dims: [512]
+    dropout_rates: [0.2]
+    activation: "gelu"
+
+random_seed: 42
+device: "cuda"
+use_layerwise_lr: true
+best_val_threshold: 0.1
+grad_clip_norm: 1.0
+unfreeze_epoch: 3
+lr_reduce_factor: 0.5
+
+image_extensions:
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".JPG"
+  - ".JPEG"
+  - ".PNG"
