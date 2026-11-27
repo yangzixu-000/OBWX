@@ -1,1 +1,0 @@
-# OBWX-A-Dataset-for-Classification-of-Ancient-Chinese-Ideographs-from-Four-Historical-Periods
